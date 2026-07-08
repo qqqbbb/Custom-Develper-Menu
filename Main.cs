@@ -16,14 +16,13 @@ namespace Custom_Develper_Menu
     {
         public const string PLUGIN_GUID = "qqqbbb.Subnautica.CustomDeveloperMenu";
         public const string PLUGIN_NAME = "Custom Developer Menu";
-        public const string PLUGIN_VERSION = "1.0.0";
+        public const string PLUGIN_VERSION = "1.0.1";
 
         public new static ManualLogSource logger { get; private set; }
 
         private static Assembly Assembly { get; } = Assembly.GetExecutingAssembly();
         public static bool devMenuModLoaded;
         //static string configPath = Paths.ConfigPath + Path.DirectorySeparatorChar + PLUGIN_NAME + Path.DirectorySeparatorChar + "Config.cfg";
-
         public static Config config = new Config();
 
 

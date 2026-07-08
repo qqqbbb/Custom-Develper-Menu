@@ -24,6 +24,19 @@ namespace Custom_Develper_Menu
             {"BaseCorridorIShapeHatchSide","ExitPoint" },
         };
 
+        [HarmonyPatch(typeof(IngameMenu), "OnEnable")]
+        class IngameMenu_OnEnable_Patch
+        {
+            static void Postfix(IngameMenu __instance)
+            {
+                if (__instance.developerMode == false)
+                {
+                    __instance.developerMode = true;
+                    __instance.developerButton.gameObject.SetActive(true);
+                }
+            }
+        }
+
         public static void CleanUp()
         {
             firstRun = true;
@@ -36,9 +49,9 @@ namespace Custom_Develper_Menu
             [HarmonyPostfix, HarmonyPatch("Start")]
             static void Postfix(SubRoot __instance)
             {
+                //AddDebug(" SubRoot Start " + __instance.name);
                 if (__instance.isBase)
                 {
-                    //AddDebug(" SubRoot Start " + __instance.name);
                     playerBases.Add(__instance.gameObject);
                 }
             }
@@ -58,6 +71,7 @@ namespace Custom_Develper_Menu
         {
             static int teleportIndex;
             static List<TeleportPosition> newTeleportPositions;
+            static Vector3 yMinus2 = new Vector3(0, -2, 0);
 
             [HarmonyPrefix, HarmonyPatch("AddTabs")]
             public static bool AwakePrefix(uGUI_DeveloperPanel __instance)
@@ -225,7 +239,7 @@ namespace Custom_Develper_Menu
                     foreach (Transform piece in cell)
                     {
                         if (piece.name == "BaseMoonpool(Clone)")
-                            return piece.position;
+                            return piece.position + yMinus2;
 
                         foreach (var kv in baseEntrances)
                         {
